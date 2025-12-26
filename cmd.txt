@@ -1,0 +1,136 @@
+# usa_singapore
+
+CUDA_VISIBLE_DEVICES=0 python latte/tta/tta.py --cfg=configs/nuscenes/usa_singapore/latte.yaml --ex_tag=noconfig
+
+CUDA_VISIBLE_DEVICES=4 python latte/tta/tta.py --cfg=configs/nuscenes/usa_singapore/latte.yaml --ex_tag=debug
+
+CUDA_VISIBLE_DEVICES=4 python latte/tta/tta.py --cfg=configs/synthia_semantic_kitti/latte.yaml --ex_tag=debug
+
+CUDA_VISIBLE_DEVICES=0 python latte/tta/tta.py --cfg=configs/nuscenes/usa_singapore/xmuda.yaml
+
+CUDA_VISIBLE_DEVICES=0 python latte/tta/tta.py --cfg=configs/nuscenes/usa_singapore/mmtta.yaml
+
+CUDA_VISIBLE_DEVICES=0 python latte/tta/tta.py --cfg=configs/nuscenes/usa_singapore/mmtta_DSM.yaml
+
+CUDA_VISIBLE_DEVICES=0 python latte/tta/tta.py --cfg=configs/nuscenes/usa_singapore/xmuda_eata.yaml
+
+CUDA_VISIBLE_DEVICES=0 python latte/tta/tta.py --cfg=configs/nuscenes/usa_singapore/xmuda_eata.yaml --ex_tag=noplloss
+
+CUDA_VISIBLE_DEVICES=1 python latte/tta/tta.py --cfg=configs/nuscenes/usa_singapore/xmuda_eata.yaml --ex_tag=1.0plloss TTA.XMUDA_EATA.lambda_pl 1.0
+
+CUDA_VISIBLE_DEVICES=1 python latte/tta/tta.py --cfg=configs/nuscenes/usa_singapore/xmuda_eata.yaml --ex_tag=1.0plloss0.0xm TTA.XMUDA_EATA.lambda_pl 1.0 TTA.XMUDA_EATA.lambda_xm_trg 0.0
+
+CUDA_VISIBLE_DEVICES=0 python latte/tta/tta.py --cfg=configs/nuscenes/usa_singapore/mmtta.yaml --ex_tag=no_weight_filter
+
+CUDA_VISIBLE_DEVICES=6 python latte/tta/tta.py --cfg=configs/a2d2_semantic_kitti/latte.yaml
+
+# test
+
+CUDA_VISIBLE_DEVICES=1 python latte/test/test.py --cfg=/data/xjx/TTA/Latte-master/Latte-master/configs/nuscenes/usa_singapore/mytta.yaml --model_prefix=/data/xjx/TTA/Latte-master/Latte-master/latte/exp/models/pretrains/US
+
+CUDA_VISIBLE_DEVICES=1 python latte/test/test.py --cfg=/data/xjx/TTA/Latte-master/Latte-master/configs/nuscenes/usa_singapore/baseline.yaml --model_prefix=/data/xjx/TTA/Latte-master/Latte-master/latte/exp/models/pretrains/US
+
+CUDA_VISIBLE_DEVICES=1 python latte/test/test.py --cfg=/data/xjx/TTA/Latte-master/Latte-master/configs/a2d2_semantic_kitti/mytta.yaml --model_prefix=/data/xjx/TTA/Latte-master/Latte-master/latte/exp/models/pretrains/AS
+
+# mytta
+
+CUDA_VISIBLE_DEVICES=0 python latte/tta/tta.py --cfg=configs/nuscenes/usa_singapore/mmtta.yaml --ex_tag=ps_label_xm_eval
+
+CUDA_VISIBLE_DEVICES=1 python latte/tta/tta.py --cfg=configs/nuscenes/usa_singapore/mytta.yaml --ex_tag=debug
+
+CUDA_VISIBLE_DEVICES=0 python latte/tta/tta.py --cfg=configs/nuscenes/usa_singapore/mytta_abn.yaml --ex_tag=debug
+
+CUDA_VISIBLE_DEVICES=0 python latte/tta/tta.py --cfg=configs/nuscenes/usa_singapore/mytta.yaml --ex_tag=sample_weights
+
+CUDA_VISIBLE_DEVICES=1 python latte/tta/tta.py --cfg=configs/nuscenes/usa_singapore/mytta.yaml --ex_tag=sample_weights_paloss
+
+CUDA_VISIBLE_DEVICES=0 python latte/tta/tta.py --cfg=configs/nuscenes/usa_singapore/mytta.yaml --ex_tag=notrain
+
+CUDA_VISIBLE_DEVICES=6 python latte/tta/tta.py --cfg=configs/nuscenes/usa_singapore/mytta.yaml --ex_tag=stuSaWe_pa_EMAteaBN_MarMa_FrLi_DrOuTr_NoWeFi_teapred_ClWe_noCoWe_conloss_ss
+
+CUDA_VISIBLE_DEVICES=1 python latte/tta/tta.py --cfg=configs/a2d2_semantic_kitti/mytta.yaml --ex_tag=stuSaWe_pa_EMAteaBN_MarMa_FrLi_DrOuTr_NoWeFi_teapred_ClWe_noCoWe_conloss
+
+CUDA_VISIBLE_DEVICES=0 python latte/tta/tta.py --cfg=configs/a2d2_semantic_kitti/mytta.yaml --ex_tag=notrain
+
+CUDA_VISIBLE_DEVICES=1 python latte/tta/tta.py --cfg=configs/a2d2_semantic_kitti/mmtta.yaml --ex_tag=origin
+
+CUDA_VISIBLE_DEVICES=2 python latte/tta/tta.py --cfg=configs/a2d2_semantic_kitti/mytta.yaml
+
+# tta_all_update
+
+CUDA_VISIBLE_DEVICES=2 python latte/tta/tta_all_update.py --cfg=configs/nuscenes/usa_singapore/mytta.yaml --ex_tag=stuSaWe_pa_stuMyCo_EMAteaAll_FeMa_FrLi_DrOuTr_NoWeFi_teapred_ClWe_CoWe3_conloss
+
+CUDA_VISIBLE_DEVICES=7 python latte/tta/tta_all_update.py --cfg=configs/nuscenes/usa_singapore/mytta.yaml --ex_tag=stuSaWe_pa_EMAteaBN_MarMa_FrLi_DrOuTr_NoWeFi_teapred_ClWe_noCoWe_conloss
+
+CUDA_VISIBLE_DEVICES=1 python latte/tta/tta_all_update.py --cfg=configs/nuscenes/usa_singapore/mytta.yaml --ex_tag=debug
+
+CUDA_VISIBLE_DEVICES=2 python latte/tta/tta_all_update.py --cfg=configs/nuscenes/usa_singapore/mytta.yaml --ex_tag=sample_weights_paloss_stunoconfig_EMAteaBN
+
+
+CUDA_VISIBLE_DEVICES=2 python latte/tta/tta_all_update.py --cfg=configs/nuscenes/usa_singapore/mytta.yaml --ex_tag=sample_weights_paloss_trsf_EMAteaBN_fl_mask
+
+CUDA_VISIBLE_DEVICES=2 python latte/tta/tta_all_update.py --cfg=configs/nuscenes/usa_singapore/mytta.yaml --ex_tag=sample_weights_paloss_stunoconfig_EMAteaBN_fl
+
+CUDA_VISIBLE_DEVICES=7 python latte/tta/tta_all_update.py --cfg=configs/nuscenes/usa_singapore/mytta.yaml --ex_tag=stuSaWe_pa_stuMyCo_EMAteaBN_MarMa_FrLi_DrOuTr_NoWeFi_teapred_ClWe_CoWe3_pre
+
+CUDA_VISIBLE_DEVICES=7 python latte/tta/tta_all_update.py --cfg=configs/nuscenes/usa_singapore/mytta.yaml --ex_tag=stuSaWe_pa_stuMyCo_EMAteaBN_MarMa_FrLi_DrOuTr_NoWeFi_teapred_ClWe_noCoWe
+
+CUDA_VISIBLE_DEVICES=4 python latte/tta/tta_all_update.py --cfg=configs/nuscenes/usa_singapore/mytta.yaml --ex_tag=stuSaWe_pa_stuMyCo_EMAteaBN_MarMa_FrLi_DrOuTr_NoWeFi_teapred_ClWe_noCoWe_conloss_sour_kld
+
+# a2d2_semantic_kitti
+
+CUDA_VISIBLE_DEVICES=2 python latte/tta/tta_all_update.py --cfg=configs/a2d2_semantic_kitti/mytta.yaml --ex_tag=debug
+
+CUDA_VISIBLE_DEVICES=4 python latte/tta/tta_all_update.py --cfg=configs/a2d2_semantic_kitti/mytta.yaml --ex_tag=stuSaWe_pa_stuMyCo_EMAteaBN_MarMa_FrLi_DrOuTr_NoWeFi_teapred_ClWe_noCoWe_conloss_protoall_sour_selective_05_kld
+
+CUDA_VISIBLE_DEVICES=2 python latte/tta/tta_all_update.py --cfg=configs/a2d2_semantic_kitti/mytta.yaml --ex_tag=sample_weights_paloss_stumyconfig_EMAteaBN_fl_mask_entmask
+
+CUDA_VISIBLE_DEVICES=1 python latte/tta/tta_all_update.py --cfg=configs/a2d2_semantic_kitti/mytta.yaml --ex_tag=sample_weights_stunoconfig_EMAteaBN_fl_mask_entmask
+
+CUDA_VISIBLE_DEVICES=1 python latte/test/test.py --cfg=/data/xjx/TTA/Latte-master/Latte-master/configs/a2d2_semantic_kitti/mytta.yaml --model_prefix=/data/xjx/TTA/Latte-master/Latte-master/latte/exp/models/pretrains/AS
+
+CUDA_VISIBLE_DEVICES=1 python latte/test/test.py --cfg=/data/xjx/TTA/Latte-master/Latte-master/configs/a2d2_semantic_kitti/baseline.yaml --model_prefix=/data/xjx/TTA/Latte-master/Latte-master/latte/exp/models/pretrains/AS
+
+ln -sfn /data/djs/SFCM/semantic_kitti latte/datasets/semantic_kitti
+
+CUDA_VISIBLE_DEVICES=1 python latte/tta/tta_all_update.py --cfg=configs/a2d2_semantic_kitti/mytta.yaml --ex_tag=debug_reset_track_running_stats_False
+
+
+synthia_semantic_kitti
+
+CUDA_VISIBLE_DEVICES=1 python latte/tta/tta_all_update.py --cfg=configs/synthia_semantic_kitti/mytta.yaml --ex_tag=stuSaWe_pa_stuMyCo_EMAteaBN_MarMa_FrLi_DrOuTr_NoWeFi_teapred_ClWe_noCoWe_conloss_protoall_sour_selective_kld
+
+CUDA_VISIBLE_DEVICES=2 python latte/tta/tta_all_update.py --cfg=configs/synthia_semantic_kitti/mytta.yaml --ex_tag=stuSaWe_pa_stuMyCo_EMAteaBN_MarMa_FrLi_DrOuTr_NoWeFi_teapred_ClWe_noCoWe_conloss_sour_selective_kld_plweight
+
+CUDA_VISIBLE_DEVICES=4 python latte/tta/tta_all_update.py --cfg=configs/synthia_semantic_kitti/mytta.yaml --ex_tag=debug
+
+
+CUDA_VISIBLE_DEVICES=1 python latte/tta/tta.py --cfg=configs/synthia_semantic_kitti/mytta.yaml --ex_tag=stuSaWe_pa_EMAteaBN_MarMa_FrLi_DrOuTr_NoWeFi_teapred_ClWe_noCoWe_conloss
+
+CUDA_VISIBLE_DEVICES=3 python latte/tta/tta.py --cfg=configs/synthia_semantic_kitti/mytta.yaml --ex_tag=notrain
+
+ln -sfn /data/point_cloud/semantic_kitti_with_img latte/datasets/semantic_kitti
+
+
+
+PYTHONPATH=$(pwd) CUDA_VISIBLE_DEVICES=1 python plato/tta/tta_all_update.py --cfg=configs/nuscenes/usa_singapore/plato.yaml --ex_tag=plato
+
+PYTHONPATH=$(pwd) CUDA_VISIBLE_DEVICES=1 python plato/tta/tta_all_update.py --cfg=configs/a2d2_semantic_kitti/plato.yaml --ex_tag=plato
+
+# CUDA_VISIBLE_DEVICES=1 python latte/tta/tta_all_update.py --cfg=configs/synthia_semantic_kitti/mytta.yaml --ex_tag=stuSaWe_pa_stuMyCo_EMAteaBN_FrLi_DrOuTr_NoWeFi_teapred_ClWe_noCoWe_conloss_kld_selective_norefine_05_00006_simwei_0999_normsens_015
+
+ln -sfn /data/point_cloud/nuscenes plato/datasets/nuscenes
+
+python plato/data/a2d2/preprocess.py
+PYTHONPATH=$(pwd) python plato/data/semantic_kitti/preprocess.py
+
+
+./configure --prefix=/data/xjx/TTA/PLATO-TTA/package/torchsparse_dir/sphash/
+
+./configure --prefix=/${ROOT}/PLATO-TTA/package/torchsparse_dir/sphash/
+
+PYTHONPATH=$(pwd) CUDA_VISIBLE_DEVICES=6 python plato/tta/tta_all_update.py --cfg=configs/nuscenes/usa_singapore/plato.yaml --ex_tag=plato
+
+PYTHONPATH=$(pwd) CUDA_VISIBLE_DEVICES=6 python plato/tta/tta_all_update.py --cfg=configs/a2d2_semantic_kitti/plato.yaml --ex_tag=plato
+
+PYTHONPATH=$(pwd) CUDA_VISIBLE_DEVICES=6 python plato/tta/tta_all_update.py --cfg=configs/synthia_semantic_kitti/plato.yaml --ex_tag=plato
