@@ -462,15 +462,11 @@ def plato(
                         'iter: {iter:4d}',
                         '{meters}',
                         'lr: {lr:.2e}',
-                        'Cur mem: {cur_mem} GB',
-                        'Max mem: {max_mem} GB'
                     ]
                 ).format(
                     iter=iteration,
                     meters=str(train_metric_logger),
                     lr=optimizer_2d.param_groups[0]['lr'],
-                    cur_mem=torch.cuda.memory_allocated() / (1024.0**3 ),
-                    max_mem=torch.cuda.max_memory_allocated() / (1024.0**3 ),
                 )
             )
 

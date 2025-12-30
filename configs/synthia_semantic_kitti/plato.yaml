@@ -83,4 +83,4 @@ TTA:
 VAL:
   BATCH_SIZE: 3
   PERIOD: 50
-OUTPUT_DIR: "plato/exp/mytta/SS"  #  @ will be replaced with config path, e.g. nuscenes/usa_singapore/xmuda
+OUTPUT_DIR: "plato/exp/plato/SS"  #  @ will be replaced with config path, e.g. nuscenes/usa_singapore/xmuda

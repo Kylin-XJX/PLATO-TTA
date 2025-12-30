@@ -27,7 +27,6 @@ from plato.models.build import build_model_2d, build_model_3d
 from plato.data.build import build_dataloader
 
 # TTA methods
-from plato.tta.tools import plato
 from plato.tta.tools.plato import plato
 
 
